@@ -7,14 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
-### Added
-
-* `stratigraphic-amenity` console script, an alias of `stratigraphic-amenity-mcp`, so
-  `uvx --with "stratigraphic-amenity[mcp,geo]" stratigraphic-amenity` starts the MCP server.
-* `server.json` and a release job that publishes it to the official MCP Registry
-  (`io.github.EigenformAI/stratigraphic-amenity`) after the PyPI release.
-
-## [0.1.0] - 2026-07-28
+## [0.1.0] - 2026-12-04
 
 ### Added
 
@@ -28,6 +21,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
   release infrastructure.
 * Attributed installer for the pinned PEACE YOLOv10 runtime, published detector weights, K2
   material, USGS earthquake history, and GEM active-fault data.
+* `stratigraphic-amenity` console script, an alias of `stratigraphic-amenity-mcp`, so
+  `uvx --with "stratigraphic-amenity[mcp,geo]" stratigraphic-amenity` starts the MCP server.
+* Listing in the official MCP Registry as `io.github.EigenformAI/stratigraphic-amenity`,
+  published from `server.json` by the release workflow after the PyPI release.
 
 ### Security
 
