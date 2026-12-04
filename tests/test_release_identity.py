@@ -71,7 +71,12 @@ def test_mcp_registry_server_json_matches_release():
     assert package["registryType"] == "pypi"
     assert package["identifier"] == metadata["name"]
     assert package["version"] == version
-    assert package["runtimeArguments"][0]["value"] == f"stratigraphic-amenity[mcp,geo]=={version}"
+    runtime_arguments = {argument["name"]: argument["value"] for argument in package["runtimeArguments"]}
+    assert runtime_arguments["--with"] == f"stratigraphic-amenity[mcp,geo]=={version}"
+    # uvx ignores the requires-python upper bound and would pick the newest interpreter,
+    # where the pinned numpy and pillow have no wheels.
+    assert metadata["requires-python"] == ">=3.11,<3.12"
+    assert runtime_arguments["--python"] == "3.11"
     assert metadata["scripts"][package["identifier"]] == "stratigraphic_amenity.mcp.server:main"
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert f"<!-- mcp-name: {server['name']} -->" in readme

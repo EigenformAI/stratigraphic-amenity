@@ -7,6 +7,12 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Fixed
+
+* The MCP Registry launch command now passes `--python 3.11` to `uvx`. Without it `uvx`
+  chose the newest installed Python, where the pinned `numpy` and `pillow` have no wheels,
+  so registry installs failed on machines without a C compiler.
+
 ## [0.1.0] - 2026-12-04
 
 ### Added

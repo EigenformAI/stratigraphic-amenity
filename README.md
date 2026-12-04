@@ -51,7 +51,7 @@ uv run --no-sync python -c "import stratigraphic_amenity as sa; print(sa.__versi
 
 Run `pwd` and keep the absolute path of the checkout for step 5.
 
-Without a checkout, the light profile also runs straight from PyPI. In step 5, use `uvx` as the command with the arguments `--with "stratigraphic-amenity[mcp,geo]" stratigraphic-amenity` in place of the `uv --directory ... run --no-sync stratigraphic-amenity-mcp` command. This is how MCP Registry clients start it.
+Without a checkout, the light profile also runs straight from PyPI. In step 5, use `uvx` as the command with the arguments `--python 3.11 --with "stratigraphic-amenity[mcp,geo]" stratigraphic-amenity` in place of the `uv --directory ... run --no-sync stratigraphic-amenity-mcp` command. This is how MCP Registry clients start it. Keep `--python 3.11`: without it `uvx` picks the newest Python on the machine, where the pinned dependencies have no prebuilt wheels and the install fails or compiles from source.
 
 ### 4. Ask the user where their maps are
 

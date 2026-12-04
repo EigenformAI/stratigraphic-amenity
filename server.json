@@ -22,6 +22,12 @@
       "runtimeArguments": [
         {
           "type": "named",
+          "name": "--python",
+          "value": "3.11",
+          "description": "Run on Python 3.11, the only supported version. uvx otherwise picks the newest Python available, where the pinned dependencies have no wheels."
+        },
+        {
+          "type": "named",
           "name": "--with",
           "value": "stratigraphic-amenity[mcp,geo]==0.1.0",
           "description": "Install the version-matched MCP and georeferencing extras."
