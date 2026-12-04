@@ -82,7 +82,8 @@ jobs:
             tests/test_knowledge_visualization.py
           uv run --extra knowledge-semantic pytest tests/test_knowledge_semantic.py
       - name: Build sdist and wheel
-        run: uv build --out-dir dist
+        # uv writes dist/.gitignore by default; the release expects exactly one wheel and one sdist.
+        run: uv build --out-dir dist --no-create-gitignore
       - name: Compare artifacts with exact allowlists
         run: python scripts/check_distribution.py dist
       - name: Verify built version
