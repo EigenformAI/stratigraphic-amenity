@@ -196,7 +196,7 @@ jobs:
           wheel_roots = {PurePosixPath(name).parts[0] for name in wheel_names}
           expected_wheel_roots = {
               "stratigraphic_amenity",
-              "stratigraphic_amenity-0.1.0.dist-info",
+              "stratigraphic_amenity-0.1.1.dist-info",
           }
           if wheel_roots != expected_wheel_roots:
               raise SystemExit(f"unexpected wheel roots: {sorted(wheel_roots)}")
@@ -264,7 +264,7 @@ jobs:
           package_path = Path(stratigraphic_amenity.__file__).resolve()
           workspace = Path(os.environ["GITHUB_WORKSPACE"]).resolve()
           assert not package_path.is_relative_to(workspace), package_path
-          assert stratigraphic_amenity.__version__ == "0.1.0"
+          assert stratigraphic_amenity.__version__ == "0.1.1"
           print(package_path)
           PY
       - name: Start installed MCP server and list tools over stdio

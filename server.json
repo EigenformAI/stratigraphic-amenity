@@ -8,13 +8,13 @@
     "source": "github"
   },
   "websiteUrl": "https://github.com/EigenformAI/stratigraphic-amenity#readme",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "stratigraphic-amenity",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
@@ -22,8 +22,14 @@
       "runtimeArguments": [
         {
           "type": "named",
+          "name": "--python",
+          "value": "3.11",
+          "description": "Run on Python 3.11, the only supported version. uvx otherwise picks the newest Python available, where the pinned dependencies have no wheels."
+        },
+        {
+          "type": "named",
           "name": "--with",
-          "value": "stratigraphic-amenity[mcp,geo]==0.1.0",
+          "value": "stratigraphic-amenity[mcp,geo]==0.1.1",
           "description": "Install the version-matched MCP and georeferencing extras."
         }
       ],

@@ -1,6 +1,6 @@
 # Installation
 
-Stratigraphic Amenity 0.1.0 supports CPython 3.11 (`>=3.11,<3.12`). The MCP server is local
+Stratigraphic Amenity 0.1.1 supports CPython 3.11 (`>=3.11,<3.12`). The MCP server is local
 stdio only. Linux is the primary tested platform; the registry uses `fcntl` locking on POSIX
 and falls back to unlocked writes where `fcntl` is unavailable.
 
@@ -56,10 +56,12 @@ The validated source profile binds Torch 2.0.1 and torchvision 0.15.2 to PyTorch
 If an application deliberately replaces it with the GUI build on Ubuntu, that build may also
 need `libgl1` and `libglib2.0-0`.
 
-## Published Package (After Publication)
+## Published Package
 
-Version 0.1.0 is not currently available from PyPI. Once published, install only the needed
-extras, for example `python -m pip install 'stratigraphic-amenity[mcp,geo]'`.
+The package is published on PyPI. Install it into a Python 3.11 environment with only the
+needed extras, for example `python -m pip install 'stratigraphic-amenity[mcp,geo]'`. To run
+the MCP server without installing, use
+`uvx --python 3.11 --with 'stratigraphic-amenity[mcp,geo]' stratigraphic-amenity`.
 
 ## Configure Local State
 

@@ -12,7 +12,7 @@ server should read [docs/agent-guide.md](docs/agent-guide.md).
 - MCP executable: `stratigraphic-amenity-mcp`
 - Asset executable: `stratigraphic-amenity-assets`
 - Domain protocol identifiers: `geomap_*`, `geomap://`, and `GEOMAP_*` remain unchanged
-- Release: 0.1.0, Python 3.11 only, MIT
+- Release: 0.1.1, Python 3.11 only, MIT
 
 Do not restore compatibility aliases or sibling-checkout discovery. PEACE runtime, layout
 weights, and knowledge assets must flow through `assets/manifest.toml` and the attributed asset

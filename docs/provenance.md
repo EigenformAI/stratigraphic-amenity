@@ -1,7 +1,7 @@
 # Provenance And Third-Party Boundaries
 
 This page records implementation lineage, release asset decisions, and third-party source
-terms for Stratigraphic Amenity 0.1.0. It is a technical provenance record, not legal advice.
+terms for Stratigraphic Amenity 0.1.1. It is a technical provenance record, not legal advice.
 
 ## Project Identity And Lineage
 

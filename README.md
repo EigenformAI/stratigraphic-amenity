@@ -12,7 +12,7 @@ You, the agent, read the map. This server does the parts a vision model cannot d
 
 **It is not** an OCR or vision model. Nothing in this package reads text, so you read labels, CRS text and coordinates yourself or ask the user. It does not write the final answer, ships no maps, and runs only locally over stdio.
 
-Version 0.1.0. Python 3.11 only. MIT. Linux is the tested platform.
+Version 0.1.1. Python 3.11 only. MIT. Linux is the tested platform.
 
 ## For AI Agents: Set It Up
 
@@ -43,7 +43,7 @@ uv sync --group dev --extra mcp --extra geo
 
 Add `--extra knowledge-network` if the user wants live mineral-occurrence lookups (Ontario and Quebec services).
 
-This should print `0.1.0`:
+This should print `0.1.1`:
 
 ```bash
 uv run --no-sync python -c "import stratigraphic_amenity as sa; print(sa.__version__)"
@@ -51,7 +51,7 @@ uv run --no-sync python -c "import stratigraphic_amenity as sa; print(sa.__versi
 
 Run `pwd` and keep the absolute path of the checkout for step 5.
 
-Without a checkout, the light profile also runs straight from PyPI. In step 5, use `uvx` as the command with the arguments `--with "stratigraphic-amenity[mcp,geo]" stratigraphic-amenity` in place of the `uv --directory ... run --no-sync stratigraphic-amenity-mcp` command. This is how MCP Registry clients start it.
+Without a checkout, the light profile also runs straight from PyPI. In step 5, use `uvx` as the command with the arguments `--python 3.11 --with "stratigraphic-amenity[mcp,geo]" stratigraphic-amenity` in place of the `uv --directory ... run --no-sync stratigraphic-amenity-mcp` command. This is how MCP Registry clients start it. Keep `--python 3.11`: without it `uvx` picks the newest Python on the machine, where the pinned dependencies have no prebuilt wheels and the install fails or compiles from source.
 
 ### 4. Ask the user where their maps are
 
