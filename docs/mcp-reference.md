@@ -1,6 +1,6 @@
 # MCP Reference
 
-Stratigraphic Amenity 0.1.0 exposes ten tools by default, including two independently
+Stratigraphic Amenity 0.1.1 exposes ten tools by default, including two independently
 operator-disableable provisioning tools, and resource discovery and reads through the local stdio
 transport. The server name is `stratigraphic-amenity`; the executable is
 `stratigraphic-amenity-mcp`. It does not expose HTTP or prompts. It advertises `resources`, lists
@@ -21,7 +21,7 @@ calls return MCP content plus `structuredContent` containing at least:
 }
 ```
 
-Tool-specific fields are additive. In 0.1.0, each tool's advertised output schema validates
+Tool-specific fields are additive. In 0.1.1, each tool's advertised output schema validates
 only the common fields and permits additional properties; generated clients must not assume a
 fully typed tool-specific output schema. `resource_links` are also appended as MCP
 `resource_link` content. Some image-producing tools include a bounded inline preview.

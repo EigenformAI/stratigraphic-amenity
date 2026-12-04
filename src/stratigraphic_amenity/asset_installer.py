@@ -169,7 +169,7 @@ def _download_file(asset: dict[str, Any], destination: Path) -> None:
             raise AssetInstallError(f"Download failed for asset {asset['id']}.")
         return
 
-    request = Request(url, headers={"User-Agent": "stratigraphic-amenity/0.1.0"})
+    request = Request(url, headers={"User-Agent": "stratigraphic-amenity/0.1.1"})
     maximum = int(asset.get("size_bytes") or 1024 * 1024 * 1024)
     downloaded = 0
     try:

@@ -3,7 +3,7 @@
 from .knowledge import Bounds, KnowledgeConfig, KnowledgeService
 from .map_processing import MapProcessingConfig, MapProcessingService
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "Bounds",

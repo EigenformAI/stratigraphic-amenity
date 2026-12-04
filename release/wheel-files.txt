@@ -54,9 +54,9 @@ stratigraphic_amenity/mcp/images.py
 stratigraphic_amenity/mcp/resources.py
 stratigraphic_amenity/mcp/schemas.py
 stratigraphic_amenity/mcp/server.py
-stratigraphic_amenity-0.1.0.dist-info/METADATA
-stratigraphic_amenity-0.1.0.dist-info/WHEEL
-stratigraphic_amenity-0.1.0.dist-info/entry_points.txt
-stratigraphic_amenity-0.1.0.dist-info/licenses/LICENSE
-stratigraphic_amenity-0.1.0.dist-info/licenses/NOTICE
-stratigraphic_amenity-0.1.0.dist-info/RECORD
+stratigraphic_amenity-0.1.1.dist-info/METADATA
+stratigraphic_amenity-0.1.1.dist-info/WHEEL
+stratigraphic_amenity-0.1.1.dist-info/entry_points.txt
+stratigraphic_amenity-0.1.1.dist-info/licenses/LICENSE
+stratigraphic_amenity-0.1.1.dist-info/licenses/NOTICE
+stratigraphic_amenity-0.1.1.dist-info/RECORD

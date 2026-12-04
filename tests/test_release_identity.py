@@ -13,7 +13,7 @@ def test_release_contract():
     metadata = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
 
     assert metadata["name"] == "stratigraphic-amenity"
-    assert metadata["version"] == "0.1.0"
+    assert metadata["version"] == "0.1.1"
     assert metadata["requires-python"] == ">=3.11,<3.12"
     assert metadata["scripts"] == {
         "stratigraphic-amenity": "stratigraphic_amenity.mcp.server:main",

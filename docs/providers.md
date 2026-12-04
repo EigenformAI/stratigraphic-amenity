@@ -8,7 +8,7 @@ remedy when exposed; it does not install optional dependencies or guarantee geog
 
 ## Provider Matrix
 
-| Provider ID | Inputs | Default | 0.1.0 readiness and behavior |
+| Provider ID | Inputs | Default | 0.1.1 readiness and behavior |
 | --- | --- | --- | --- |
 | `rock_type` | legend labels | enabled | Ready after `peace-knowledge-base` installs K2 rock-type JSON. |
 | `rock_age` | legend labels | enabled | Ready after `peace-knowledge-base` installs K2 rock-age JSON. |

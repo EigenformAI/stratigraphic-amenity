@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.11.*"
 resolution-markers = [
     "extra != 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic'",
@@ -71,7 +71,7 @@ name = "cffi"
 version = "2.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pycparser", marker = "implementation_name != 'PyPy' or (extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic')" },
+    { name = "pycparser", marker = "implementation_name != 'PyPy'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/eb/56/b1ba7935a17738ae8453301356628e8147c79dbb825bcbc73dc7401f9846/cffi-2.0.0.tar.gz", hash = "sha256:44d1b5909021139fe36001ae048dbdde8214afa20200eda0f64c068cac5d5529", size = 523588, upload-time = "2025-09-08T23:24:04.541Z" }
 wheels = [
@@ -120,7 +120,7 @@ name = "click"
 version = "8.4.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9b/98/518d8e5081007684232226f475082b30087d0f585e8457db087298259f49/click-8.4.1.tar.gz", hash = "sha256:918b5633eddf6b41c32d4f454bf0de810065c74e3f7dbf8ee5452f8be88d3e96", size = 353007, upload-time = "2026-05-22T04:08:37.769Z" }
 wheels = [
@@ -168,7 +168,7 @@ name = "cryptography"
 version = "49.0.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cffi", marker = "platform_python_implementation != 'PyPy' or (extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic')" },
+    { name = "cffi", marker = "platform_python_implementation != 'PyPy'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/1f/99/d1c90d6041656cc6ee229dc99cd67fd0cd5aec3c5f7d72fffc27cc750054/cryptography-49.0.0.tar.gz", hash = "sha256:f89660a348f4f78a92366240a61404e337586ef7f5909a2fef59ca88ef505493", size = 854345, upload-time = "2026-06-12T20:02:30.512Z" }
 wheels = [
@@ -714,10 +714,10 @@ dependencies = [
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "python-multipart" },
-    { name = "pywin32", marker = "sys_platform == 'win32' or (extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic')" },
+    { name = "pywin32", marker = "sys_platform == 'win32'" },
     { name = "sse-starlette" },
     { name = "starlette" },
-    { name = "uvicorn", marker = "sys_platform != 'emscripten' or (extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic')" },
+    { name = "uvicorn", marker = "sys_platform != 'emscripten'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/31/88/f6cb7e7c260cd4b4ce375f2b1614b33ce401f63af0f49f7141a2e9bf0a45/mcp-1.12.4.tar.gz", hash = "sha256:0765585e9a3a5916a3c3ab8659330e493adc7bd8b2ca6120c2d7a0c43e034ca5", size = 431148, upload-time = "2025-08-07T20:31:18.082Z" }
 wheels = [
@@ -1206,7 +1206,7 @@ name = "pytest"
 version = "8.4.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
     { name = "iniconfig" },
     { name = "packaging" },
     { name = "pluggy" },
@@ -1569,8 +1569,9 @@ wheels = [
 
 [[package]]
 name = "stratigraphic-amenity"
-version = "0.1.0"
+version = "0.1.1"
 source = { editable = "." }
+default-groups = []
 
 [package.optional-dependencies]
 assets = [
@@ -1587,10 +1588,10 @@ detectors = [
     { name = "py-cpuinfo" },
     { name = "pyyaml" },
     { name = "requests" },
-    { name = "torch", version = "2.0.1", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'extra-21-stratigraphic-amenity-detectors') or (platform_machine != 'aarch64' and extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic') or (sys_platform == 'darwin' and extra == 'extra-21-stratigraphic-amenity-detectors') or (sys_platform != 'linux' and extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic')" },
-    { name = "torch", version = "2.0.1+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-21-stratigraphic-amenity-detectors') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'extra-21-stratigraphic-amenity-detectors') or (sys_platform == 'darwin' and extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic') or (sys_platform == 'linux' and extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic')" },
-    { name = "torchvision", version = "0.15.2", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'extra-21-stratigraphic-amenity-detectors') or (platform_machine != 'aarch64' and extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic') or (sys_platform == 'darwin' and extra == 'extra-21-stratigraphic-amenity-detectors') or (sys_platform != 'linux' and extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic')" },
-    { name = "torchvision", version = "0.15.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-21-stratigraphic-amenity-detectors') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'extra-21-stratigraphic-amenity-detectors') or (sys_platform == 'darwin' and extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic') or (sys_platform == 'linux' and extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic')" },
+    { name = "torch", version = "2.0.1", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'extra-21-stratigraphic-amenity-detectors') or (sys_platform == 'darwin' and extra == 'extra-21-stratigraphic-amenity-detectors') or (extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic')" },
+    { name = "torch", version = "2.0.1+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-21-stratigraphic-amenity-detectors') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'extra-21-stratigraphic-amenity-detectors') or (extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic')" },
+    { name = "torchvision", version = "0.15.2", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'aarch64' and sys_platform == 'linux' and extra == 'extra-21-stratigraphic-amenity-detectors') or (sys_platform == 'darwin' and extra == 'extra-21-stratigraphic-amenity-detectors') or (extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic')" },
+    { name = "torchvision", version = "0.15.2+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine != 'aarch64' and sys_platform == 'linux' and extra == 'extra-21-stratigraphic-amenity-detectors') or (sys_platform != 'darwin' and sys_platform != 'linux' and extra == 'extra-21-stratigraphic-amenity-detectors') or (extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic')" },
     { name = "tqdm" },
 ]
 geo = [
@@ -1752,7 +1753,7 @@ version = "2.12.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cuda-bindings", marker = "sys_platform == 'linux'" },
-    { name = "cuda-toolkit", extra = ["cudart", "cufft", "cufile", "cupti", "curand", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic') or (extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic')" },
+    { name = "cuda-toolkit", extra = ["cudart", "cufft", "cufile", "cupti", "curand", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' or extra == 'extra-21-stratigraphic-amenity-detectors') and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic'" },
     { name = "filelock" },
     { name = "fsspec" },
     { name = "jinja2" },
@@ -1817,7 +1818,7 @@ name = "tqdm"
 version = "4.66.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-21-stratigraphic-amenity-detectors' and extra == 'extra-21-stratigraphic-amenity-knowledge-semantic')" },
+    { name = "colorama", marker = "sys_platform == 'win32'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/58/83/6ba9844a41128c62e810fddddd72473201f3eacde02046066142a2d96cc5/tqdm-4.66.5.tar.gz", hash = "sha256:e1020aef2e5096702d8a025ac7d16b1577279c9d63f8375b63083e9a5f0fcbad", size = 169504, upload-time = "2024-08-03T22:35:40.339Z" }
 wheels = [

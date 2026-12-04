@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use Stratigraphic Amenity, please cite this software and the PEACE paper that motivated its workflow."
 title: "Stratigraphic Amenity"
 type: software
-version: 0.1.0
+version: 0.1.1
 authors:
   - name: "Eigenform"
 repository-code: "https://github.com/EigenformAI/stratigraphic-amenity"
