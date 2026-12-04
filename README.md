@@ -51,6 +51,8 @@ uv run --no-sync python -c "import stratigraphic_amenity as sa; print(sa.__versi
 
 Run `pwd` and keep the absolute path of the checkout for step 5.
 
+Without a checkout, the light profile also runs straight from PyPI. In step 5, use `uvx` as the command with the arguments `--with "stratigraphic-amenity[mcp,geo]" stratigraphic-amenity` in place of the `uv --directory ... run --no-sync stratigraphic-amenity-mcp` command. This is how MCP Registry clients start it.
+
 ### 4. Ask the user where their maps are
 
 The server opens map images only inside its allowed roots. Ask the user which folder holds their maps and use its absolute path as `GEOMAP_MCP_ALLOWED_ROOTS` (separate several folders with `:`). If they have no folder yet, leave the variable out. The server then accepts maps placed in `~/.local/share/stratigraphic-amenity`.
@@ -222,3 +224,5 @@ The package does not include OCR, a vision-language model, automatic GCP extract
 ## License And Citation
 
 Stratigraphic Amenity project code is released under the MIT License. Optional upstream code, models, and data retain their own terms and attribution. See [NOTICE](NOTICE) and [provenance](docs/provenance.md). Cite PEACE separately when relying on its concepts or adapted implementation lineage; the paper is [Empowering Geologic Map Holistic Understanding with MLLMs](https://arxiv.org/abs/2501.06184).
+
+<!-- mcp-name: io.github.EigenformAI/stratigraphic-amenity -->

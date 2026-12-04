@@ -1,4 +1,5 @@
 import importlib.util
+import json
 import tomllib
 from pathlib import Path
 
@@ -15,6 +16,7 @@ def test_release_contract():
     assert metadata["version"] == "0.1.0"
     assert metadata["requires-python"] == ">=3.11,<3.12"
     assert metadata["scripts"] == {
+        "stratigraphic-amenity": "stratigraphic_amenity.mcp.server:main",
         "stratigraphic-amenity-assets": "stratigraphic_amenity.asset_installer:main",
         "stratigraphic-amenity-mcp": "stratigraphic_amenity.mcp.server:main",
     }
@@ -49,3 +51,27 @@ def test_sdist_allowlist_tracks_the_working_tree():
     )
 
     assert missing == [], f"release/sdist-files.txt lists deleted files: {missing}"
+
+
+def test_mcp_registry_server_json_matches_release():
+    """server.json is published to the MCP Registry by the release workflow.
+
+    The registry rejects a mismatched name or a README without the mcp-name marker, and a stale
+    version would point registry clients at the wrong PyPI release.
+    """
+
+    metadata = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
+    server = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
+    version = metadata["version"]
+
+    assert server["name"] == "io.github.EigenformAI/stratigraphic-amenity"
+    assert server["version"] == version
+    assert len(server["description"]) <= 100
+    (package,) = server["packages"]
+    assert package["registryType"] == "pypi"
+    assert package["identifier"] == metadata["name"]
+    assert package["version"] == version
+    assert package["runtimeArguments"][0]["value"] == f"stratigraphic-amenity[mcp,geo]=={version}"
+    assert metadata["scripts"][package["identifier"]] == "stratigraphic_amenity.mcp.server:main"
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert f"<!-- mcp-name: {server['name']} -->" in readme

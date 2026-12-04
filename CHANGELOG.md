@@ -7,6 +7,13 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Added
+
+* `stratigraphic-amenity` console script, an alias of `stratigraphic-amenity-mcp`, so
+  `uvx --with "stratigraphic-amenity[mcp,geo]" stratigraphic-amenity` starts the MCP server.
+* `server.json` and a release job that publishes it to the official MCP Registry
+  (`io.github.EigenformAI/stratigraphic-amenity`) after the PyPI release.
+
 ## [0.1.0] - 2026-07-28
 
 ### Added
