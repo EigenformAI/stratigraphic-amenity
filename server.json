@@ -1,0 +1,59 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.EigenformAI/stratigraphic-amenity",
+  "title": "Stratigraphic Amenity",
+  "description": "Geologic-map tools: locate map and legend, georeference, look up faults, quakes, rocks and minerals",
+  "repository": {
+    "url": "https://github.com/EigenformAI/stratigraphic-amenity",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/EigenformAI/stratigraphic-amenity#readme",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "stratigraphic-amenity",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--with",
+          "value": "stratigraphic-amenity[mcp,geo]==0.1.0",
+          "description": "Install the version-matched MCP and georeferencing extras."
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "GEOMAP_MCP_ALLOWED_ROOTS",
+          "description": "Absolute path of the folder holding your map images (separate several with ':' on macOS/Linux, ';' on Windows). Defaults to the server's data and cache folders.",
+          "format": "filepath",
+          "isRequired": false
+        },
+        {
+          "name": "GEOMAP_DATA_ROOT",
+          "description": "Folder for maps and installed assets. Defaults to <XDG data>/stratigraphic-amenity.",
+          "format": "filepath",
+          "isRequired": false
+        },
+        {
+          "name": "GEOMAP_CACHE_ROOT",
+          "description": "Folder for derived artifacts, overlays and provider caches. Defaults to <XDG cache>/stratigraphic-amenity.",
+          "format": "filepath",
+          "isRequired": false
+        },
+        {
+          "name": "GEOMAP_LOG_LEVEL",
+          "description": "Stderr log threshold.",
+          "default": "INFO",
+          "choices": ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"],
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

@@ -284,3 +284,63 @@ jobs:
           attestations: true
           verify-metadata: true
           skip-existing: false
+
+  publish-mcp-registry:
+    name: Publish server.json to the MCP Registry
+    if: github.repository == 'EigenformAI/stratigraphic-amenity'
+    needs: publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # GitHub OIDC proves the io.github.EigenformAI namespace to the registry.
+      id-token: write
+      contents: read
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.21
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check server.json matches the release tag
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+
+          expected = os.environ["RELEASE_TAG"].removeprefix("v")
+          server = json.load(open("server.json", encoding="utf-8"))
+          (package,) = server["packages"]
+          found = {server["version"], package["version"]}
+          if found != {expected}:
+              raise SystemExit(f"server.json versions {sorted(found)} do not match tag {expected!r}")
+          PY
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          archive="mcp-publisher_linux_amd64.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+      - name: Authenticate to the MCP Registry
+        run: ./mcp-publisher login github-oidc
+      - name: Publish server.json
+        # PyPI can take a minute to serve a new release's README, which the registry reads
+        # to verify the mcp-name marker; retry before failing.
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if ./mcp-publisher publish; then exit 0; fi
+            echo "publish attempt ${attempt} failed; retrying in 30s"
+            sleep 30
+          done
+          exit 1

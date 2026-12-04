@@ -72,6 +72,9 @@ mcp = [
 ]
 
 [project.scripts]
+# `stratigraphic-amenity` matches the distribution name so `uvx stratigraphic-amenity`
+# (the MCP Registry's PyPI launch convention) starts the MCP server.
+stratigraphic-amenity = "stratigraphic_amenity.mcp.server:main"
 stratigraphic-amenity-assets = "stratigraphic_amenity.asset_installer:main"
 stratigraphic-amenity-mcp = "stratigraphic_amenity.mcp.server:main"
 
